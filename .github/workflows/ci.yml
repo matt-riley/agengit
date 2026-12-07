@@ -106,7 +106,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@88ec9ce03e45b3d5c484800681777452a335e113 # v4
     with:
       runner: ubuntu-latest
       lint: true
@@ -123,7 +123,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@88ec9ce03e45b3d5c484800681777452a335e113 # v4
     with:
       # Pin to macos-15 until macOS 26 (Tahoe) / Xcode 26.4 compatibility
       # is resolved upstream. See https://codeberg.org/ziglang/zig/issues/31658
@@ -141,7 +141,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@88ec9ce03e45b3d5c484800681777452a335e113 # v4
     with:
       runner: ubuntu-latest
       test: true
@@ -188,7 +188,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@88ec9ce03e45b3d5c484800681777452a335e113 # v4
     with:
       runner: ubuntu-latest
       test: true
@@ -205,7 +205,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@88ec9ce03e45b3d5c484800681777452a335e113 # v4
     with:
       runner: ubuntu-latest
       test: true
