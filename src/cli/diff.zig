@@ -1,5 +1,4 @@
 const std = @import("std");
-const config_mod = @import("../store/config.zig");
 const diff_mod = @import("../store/diff.zig");
 const inspect_mod = @import("../store/inspect.zig");
 const redact_mod = @import("../privacy/redact.zig");
@@ -86,18 +85,8 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
     var store = try status.openStoreOrExit(io, gpa, &stdout, options.format, usage.name);
     defer store.deinit(io);
 
-    var loaded_config = config_mod.loadOrDefaultFromStore(io, store.root, gpa) catch |err| {
-        try status.writeDiagnostic(&stdout, options.format, usage.name, .{
-            .code = "invalid_config",
-            .message = "Failed to load .agit/config.json.",
-            .hint = @errorName(err),
-            .path = ".agit/config.json",
-        });
-        try stdout.flush();
-        std.process.exit(1);
-    };
-    defer loaded_config.deinit();
-    const use_redaction = shared.shouldUseRedaction(options.redaction_mode, loaded_config.value.privacy.display.redacted_by_default);
+    var setup = try shared.loadQuerySetup(io, gpa, &store, &stdout, options.format, usage.name, options.redaction_mode);
+    defer setup.deinit();
 
     var context = try resolveDiffContext(io, gpa, &store, &stdout, options);
     defer context.deinit();
@@ -134,8 +123,8 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
             &store,
             options,
             comparison.entries,
-            use_redaction,
-            loaded_config.value.privacy.custom_literals,
+            setup.use_redaction,
+            setup.config.value.privacy.custom_literals,
         ),
         .json => {
             const changes = try buildJsonChanges(gpa, comparison.entries);
@@ -153,7 +142,7 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
                 .origin = context.value.origin,
                 .session_id = context.value.session_id,
                 .path = options.path,
-                .redacted = use_redaction,
+                .redacted = setup.use_redaction,
                 .counts = comparison.counts,
                 .changes = changes,
             });

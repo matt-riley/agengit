@@ -1,5 +1,4 @@
 const std = @import("std");
-const config_mod = @import("../store/config.zig");
 const inspect_mod = @import("../store/inspect.zig");
 const object_mod = @import("../store/object.zig");
 const redact_mod = @import("../privacy/redact.zig");
@@ -59,18 +58,8 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
 
     var store = try status.openStoreOrExit(io, gpa, &stdout, options.format, usage.name);
     defer store.deinit(io);
-    var loaded_config = config_mod.loadOrDefaultFromStore(io, store.root, gpa) catch |err| {
-        try status.writeDiagnostic(&stdout, options.format, usage.name, .{
-            .code = "invalid_config",
-            .message = "Failed to load .agit/config.json.",
-            .hint = @errorName(err),
-            .path = ".agit/config.json",
-        });
-        try stdout.flush();
-        std.process.exit(1);
-    };
-    defer loaded_config.deinit();
-    const use_redaction = shared.shouldUseRedaction(options.redaction_mode, loaded_config.value.privacy.display.redacted_by_default);
+    var setup = try shared.loadQuerySetup(io, gpa, &store, &stdout, options.format, usage.name, options.redaction_mode);
+    defer setup.deinit();
 
     const resolution = store.resolvePrefix(io, gpa, prefix) catch |err| {
         try status.writeDiagnostic(&stdout, options.format, usage.name, .{
@@ -200,13 +189,13 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
             gpa,
             hex[0..],
             parsed.value,
-            use_redaction,
-            loaded_config.value.privacy.custom_literals,
+            setup.use_redaction,
+            setup.config.value.privacy.custom_literals,
             if (current_tree) |tree| tree.value.entries else null,
             stat_summary,
         ),
         .json => {
-            if (!use_redaction) {
+            if (!setup.use_redaction) {
                 try output_mod.writeEnvelope(&stdout, usage.name, .{
                     .hash = hex[0..],
                     .step = parsed.value,
@@ -214,7 +203,7 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
                     .stat = stat_summary,
                 });
             } else {
-                const step = try redactStep(gpa, parsed.value, loaded_config.value.privacy.custom_literals);
+                const step = try redactStep(gpa, parsed.value, setup.config.value.privacy.custom_literals);
                 try output_mod.writeEnvelope(&stdout, usage.name, .{
                     .hash = hex[0..],
                     .step = step,

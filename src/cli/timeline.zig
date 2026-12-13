@@ -1,5 +1,4 @@
 const std = @import("std");
-const config_mod = @import("../store/config.zig");
 const date_util = @import("../util/date.zig");
 const store_mod = @import("../store/store.zig");
 const help_mod = @import("help.zig");
