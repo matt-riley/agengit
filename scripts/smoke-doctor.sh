@@ -11,7 +11,7 @@ BIN_DIR="${TMP_DIR}/bin"
 AGIT_BIN="${ROOT_DIR}/zig-out/bin/agit"
 ORIG_PATH="${PATH}"
 
-mkdir -p "${HOME_DIR}" "${REPO_DIR}" "${BIN_DIR}" "${REPO_DIR}/.agit" "${REPO_DIR}/src"
+mkdir -p "${HOME_DIR}" "${REPO_DIR}" "${BIN_DIR}" "${REPO_DIR}/src"
 
 cat > "${BIN_DIR}/claude" <<'EOF'
 #!/usr/bin/env sh
@@ -63,7 +63,10 @@ cd "${ROOT_DIR}"
 zig build -Dsanitize-c=full >/dev/null
 
 cd "${REPO_DIR}"
-"${AGIT_BIN}" init >/dev/null
+INIT_OUTPUT="$("${AGIT_BIN}" init)"
+grep -Fq 'mkdir -p .agit' <<< "${INIT_OUTPUT}"
+test ! -e .agit
+mkdir -p .agit
 
 run_hook() {
     local cmd="$1"
@@ -116,6 +119,9 @@ run_hook "codex-hook" "${CODEX_STOP_PAYLOAD}"
 
 run_hook "gemini-hook" "${GEMINI_TOOL_PAYLOAD}"
 run_hook "gemini-hook" "${GEMINI_AGENT_PAYLOAD}"
+
+TIMELINE_OUTPUT="$("${AGIT_BIN}" timeline)"
+grep -Fq 'Refactor auth' <<< "${TIMELINE_OUTPUT}"
 
 DOCTOR_OUTPUT="$("${AGIT_BIN}" doctor)"
 STATUS_OUTPUT="$("${AGIT_BIN}" status)"

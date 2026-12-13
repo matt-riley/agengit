@@ -73,11 +73,21 @@ zig build -Doptimize=ReleaseSafe
 
 ## Quick start
 
-From the repository you want to observe:
+Install hooks once for your user account:
 
 ```sh
 agit init
 ```
+
+Recording is opt-in. From the root of each repository you want to record, run:
+
+```sh
+mkdir -p .agit
+agit doctor
+```
+
+Keep `.agit/` out of Git: it can contain prompts and file contents. Start a new
+agent session, complete a turn, then run `agit timeline` to see what was recorded.
 
 `agit init` discovers supported agent CLIs on `PATH` and installs hook commands
 into their user config files or writes generated recorder extensions for agents
@@ -91,7 +101,7 @@ If a target config file exists but contains malformed or non-object JSON,
 
 <!-- BEGIN COMMANDS -->
 ### `agit init`
-Set up agit hooks for installed agent CLIs.
+Install agent hooks. To enable recording, run mkdir -p .agit at the repository root.
 
 **Synopsis:** `agit init [OPTIONS]`
 

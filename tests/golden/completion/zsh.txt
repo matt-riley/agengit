@@ -3,7 +3,7 @@ _agit() {
     local context state line
     local -a commands
     commands=(
-        'init:Set up agit in the current repository'
+        'init:Install hooks for agent CLIs'
         'observe:Run an experimental observer source'
         'uninstall:Remove agit hooks from agent configurations'
         'doctor:Check agent hook configurations and store health'

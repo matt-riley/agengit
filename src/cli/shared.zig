@@ -15,7 +15,7 @@ pub const SessionFilter = struct {
     session_id: ?[]const u8 = null,
 };
 
-pub fn shouldUseRedaction(mode: RedactionMode, redacted_by_default: bool) bool {
+fn shouldUseRedaction(mode: RedactionMode, redacted_by_default: bool) bool {
     return switch (mode) {
         .auto => redacted_by_default,
         .redacted => true,

@@ -4,7 +4,7 @@ const help_mod = @import("help.zig");
 pub const init_usage = help_mod.UsageSpec{
     .name = "init",
     .synopsis = "[OPTIONS]",
-    .description = "Set up agit hooks for installed agent CLIs.",
+    .description = "Install agent hooks. To enable recording, run mkdir -p .agit at the repository root.",
     .options = &.{
         .{ .long = "agent", .value_name = "name", .description = "Install only the specified agent (claude, codex, gemini, copilot, pi). Can be repeated.", .repeatable = true, .value_choices = &.{ "claude", "codex", "gemini", "copilot", "pi" } },
         .{ .long = "dry-run", .description = "Show what would be installed without making changes." },
@@ -486,7 +486,7 @@ pub const completion_usage = help_mod.UsageSpec{
 };
 
 pub const public_commands = [_]help_mod.CommandSpec{
-    .{ .name = "init", .summary = "Set up agit in the current repository", .usage = &init_usage },
+    .{ .name = "init", .summary = "Install hooks for agent CLIs", .usage = &init_usage },
     .{ .name = "observe", .summary = "Run an experimental observer source", .usage = &observe_usage },
     .{ .name = "uninstall", .summary = "Remove agit hooks from agent configurations", .usage = &uninstall_usage },
     .{ .name = "doctor", .summary = "Check agent hook configurations and store health", .usage = &doctor_usage },

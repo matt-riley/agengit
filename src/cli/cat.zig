@@ -1,5 +1,4 @@
 const std = @import("std");
-const config_mod = @import("../store/config.zig");
 const redact_mod = @import("../privacy/redact.zig");
 const status = @import("status.zig");
 const help_mod = @import("help.zig");
@@ -44,18 +43,8 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
 
     var store = try status.openStoreOrExit(io, gpa, &stdout, .human, usage.name);
     defer store.deinit(io);
-    var loaded_config = config_mod.loadOrDefaultFromStore(io, store.root, gpa) catch |err| {
-        try status.writeDiagnostic(&stdout, .human, usage.name, .{
-            .code = "invalid_config",
-            .message = "Failed to load .agit/config.json.",
-            .hint = @errorName(err),
-            .path = ".agit/config.json",
-        });
-        try stdout.flush();
-        std.process.exit(1);
-    };
-    defer loaded_config.deinit();
-    const use_redaction = shared.shouldUseRedaction(redaction_mode, loaded_config.value.privacy.display.redacted_by_default);
+    var setup = try shared.loadQuerySetup(io, gpa, &store, &stdout, .human, usage.name, redaction_mode);
+    defer setup.deinit();
 
     const resolution = store.resolvePrefix(io, gpa, prefix) catch |err| {
         try status.writeDiagnostic(&stdout, .human, usage.name, .{
@@ -100,9 +89,9 @@ pub fn run(io: std.Io, gpa: std.mem.Allocator, iter: *std.process.Args.Iterator)
     const data = try store.readBlob(io, gpa, h);
     defer gpa.free(data);
 
-    if (use_redaction) {
+    if (setup.use_redaction) {
         const redacted = try redact_mod.redactAlloc(gpa, data, .{
-            .custom_literals = loaded_config.value.privacy.custom_literals,
+            .custom_literals = setup.config.value.privacy.custom_literals,
         });
         defer gpa.free(redacted);
         try stdout.interface.writeAll(redacted);

@@ -2,7 +2,7 @@
 complete -c agit -f
 complete -c agit -f -n '__fish_use_subcommand' -s h -l help -d 'Display this help and exit.'
 complete -c agit -f -n '__fish_use_subcommand' -s V -l version -d 'Print version and exit.'
-complete -c agit -f -n '__fish_use_subcommand' -a init -d 'Set up agit in the current repository'
+complete -c agit -f -n '__fish_use_subcommand' -a init -d 'Install hooks for agent CLIs'
 complete -c agit -f -n '__fish_use_subcommand' -a observe -d 'Run an experimental observer source'
 complete -c agit -f -n '__fish_use_subcommand' -a uninstall -d 'Remove agit hooks from agent configurations'
 complete -c agit -f -n '__fish_use_subcommand' -a doctor -d 'Check agent hook configurations and store health'

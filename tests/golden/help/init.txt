@@ -2,7 +2,7 @@ USAGE:
     agit init [OPTIONS]
 
 DESCRIPTION:
-    Set up agit hooks for installed agent CLIs.
+    Install agent hooks. To enable recording, run mkdir -p .agit at the repository root.
 
 OPTIONS:
     --agent <name>
