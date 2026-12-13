@@ -216,7 +216,8 @@ fn renderPlan(w: *std.Io.File.Writer, plan: init_plan_mod.Plan, _: []const u8) !
 }
 
 fn renderSummary(w: *std.Io.File.Writer, plan: init_plan_mod.Plan) !void {
-    try w.interface.writeAll("\nHOOKS INSTALLED\n\n");
+    try w.interface.writeAll("\nHOOKS INSTALLED\n");
+    try w.interface.writeAll("===============\n\n");
 
     try w.interface.print("Configured agents ({d}):\n", .{plan.selected_agent_ids.len});
     for (plan.agents) |agent_plan| {
