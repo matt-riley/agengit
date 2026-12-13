@@ -1,7 +1,7 @@
 # agit nushell completion
 def "nu-complete agit command" [] {
     [
-        { value: 'init', description: 'Set up agit in the current repository' }
+        { value: 'init', description: 'Install hooks for agent CLIs' }
         { value: 'observe', description: 'Run an experimental observer source' }
         { value: 'uninstall', description: 'Remove agit hooks from agent configurations' }
         { value: 'doctor', description: 'Check agent hook configurations and store health' }

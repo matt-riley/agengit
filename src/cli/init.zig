@@ -216,8 +216,7 @@ fn renderPlan(w: *std.Io.File.Writer, plan: init_plan_mod.Plan, _: []const u8) !
 }
 
 fn renderSummary(w: *std.Io.File.Writer, plan: init_plan_mod.Plan) !void {
-    try w.interface.writeAll("\nSETUP COMPLETE\n");
-    try w.interface.writeAll("==============\n\n");
+    try w.interface.writeAll("\nHOOKS INSTALLED\n\n");
 
     try w.interface.print("Configured agents ({d}):\n", .{plan.selected_agent_ids.len});
     for (plan.agents) |agent_plan| {
@@ -258,7 +257,7 @@ fn renderSummary(w: *std.Io.File.Writer, plan: init_plan_mod.Plan) !void {
         try w.interface.writeAll("\n");
     }
 
-    try w.interface.writeAll("Next step:\n");
+    try w.interface.writeAll("To enable recording in a repository, run from its root:\n    mkdir -p .agit\n");
     try w.interface.writeAll("    agit doctor\n\n");
 }
 
